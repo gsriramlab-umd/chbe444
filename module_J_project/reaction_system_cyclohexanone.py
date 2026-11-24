@@ -37,6 +37,7 @@ import chbe444umd as des
 # - It is perfectly OK to choose constant P and T (this will keep the
 #   calculations straightforward)
 
+
 def kinetics(n):  # function to define kinetics in terms of n['P'] and n['K']
     # Define k1, k2, E1, E2 here. Use consistent units.
     # Define the adsorption constants KP1, KH1, etc., here.
@@ -59,7 +60,7 @@ def kinetics(n):  # function to define kinetics in terms of n['P'] and n['K']
     # The balance should look like: hydrogen atoms in = hydrogen atoms out
     # This should give you an expression like:
 
-    # nA = some linear function of nP, nK and nA
+    # nH = some linear function of nP, nK and nA
 
     # Since we already defined nA, it is OK to express nH in terms of the axis
     # variables and nA
@@ -81,6 +82,7 @@ def kinetics(n):  # function to define kinetics in terms of n['P'] and n['K']
     # Have the function return a vector of rates, i.e., [r1, r2] or
     # [r1 / nP0, r2 / nP0] depending on how you defined them
 
+
 system = des.ReactionSystem(
     component_ids=('P', 'H', 'K', 'A'),
     component_names={'P': 'phenol',
@@ -91,7 +93,7 @@ system = des.ReactionSystem(
     h_lim=[0, 1],
     v_lim=[0, 1],
     reactions=('r1', 'r2'),
-    stoich= {},  # enter stoichiometry here
+    stoich={},  # enter stoichiometry here
     kinetics={'r1': lambda n: kinetics(n)[0],  # 1st element of vector returned
               'r2': lambda n: kinetics(n)[1]},  # 2nd element
     inequality=lambda n: []
